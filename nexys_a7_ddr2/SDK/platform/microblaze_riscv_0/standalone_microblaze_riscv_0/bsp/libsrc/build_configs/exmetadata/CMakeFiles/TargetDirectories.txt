@@ -1,0 +1,5 @@
+/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/CMakeFiles/gpio_example.dir
+/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/CMakeFiles/uartlite_example.dir
+/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/CMakeFiles/bram_example.dir
+/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/CMakeFiles/edit_cache.dir
+/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/CMakeFiles/rebuild_cache.dir

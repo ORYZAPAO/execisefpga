@@ -1,0 +1,57 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.0",
+   "Default View_TopLeft":"-206,-365",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port DDR2_0 -pg 1 -lvl 6 -x 1880 -y 550 -defaultsOSRD
+preplace port port-id_sys_clk_i -pg 1 -lvl 0 -x 0 -y 620 -defaultsOSRD
+preplace port port-id_CPU_RESETN -pg 1 -lvl 0 -x 0 -y 540 -defaultsOSRD
+preplace port port-id_UART_TXD_IN -pg 1 -lvl 0 -x 0 -y 720 -defaultsOSRD
+preplace port port-id_UART_RXD_OUT -pg 1 -lvl 6 -x 1880 -y 820 -defaultsOSRD
+preplace portBus LED -pg 1 -lvl 6 -x 1880 -y 420 -defaultsOSRD
+preplace inst mig_7series_0 -pg 1 -lvl 4 -x 1460 -y 600 -defaultsOSRD
+preplace inst clk_wiz_ref -pg 1 -lvl 3 -x 1130 -y 620 -defaultsOSRD
+preplace inst microblaze_riscv_0 -pg 1 -lvl 2 -x 690 -y 210 -defaultsOSRD
+preplace inst dlmb_v10 -pg 1 -lvl 3 -x 1130 -y 70 -defaultsOSRD
+preplace inst ilmb_v10 -pg 1 -lvl 3 -x 1130 -y 230 -defaultsOSRD
+preplace inst dlmb_bram_if_cntlr -pg 1 -lvl 4 -x 1460 -y 90 -defaultsOSRD
+preplace inst ilmb_bram_if_cntlr -pg 1 -lvl 4 -x 1460 -y 230 -defaultsOSRD
+preplace inst lmb_bram -pg 1 -lvl 5 -x 1740 -y 220 -defaultsOSRD
+preplace inst rst_ui -pg 1 -lvl 1 -x 210 -y 390 -defaultsOSRD
+preplace inst mdm_1 -pg 1 -lvl 1 -x 210 -y 200 -defaultsOSRD
+preplace inst axi_periph -pg 1 -lvl 3 -x 1130 -y 400 -defaultsOSRD
+preplace inst axi_uartlite_0 -pg 1 -lvl 4 -x 1460 -y 810 -defaultsOSRD
+preplace inst axi_gpio_0 -pg 1 -lvl 4 -x 1460 -y 410 -defaultsOSRD
+preplace netloc CPU_RESETN_1 1 0 4 NJ 540 NJ 540 NJ 540 1270J
+preplace netloc UART_TXD_IN_1 1 0 5 NJ 720 NJ 720 NJ 720 NJ 720 1600
+preplace netloc axi_gpio_0_gpio_io_o 1 4 2 NJ 420 NJ
+preplace netloc axi_uartlite_0_tx 1 4 2 NJ 820 NJ
+preplace netloc clk_wiz_ref_clk_out1 1 3 1 N 600
+preplace netloc clk_wiz_ref_clk_out2 1 3 1 N 620
+preplace netloc mdm_1_Debug_SYS_Rst 1 0 2 30 130 380
+preplace netloc mig_7series_0_init_calib_complete 1 0 5 40 490 NJ 490 NJ 490 NJ 490 1610
+preplace netloc mig_7series_0_ui_clk 1 0 5 40 290 420 300 980 480 1310 710 1600
+preplace netloc mig_7series_0_ui_clk_sync_rst 1 0 5 20 120 NJ 120 970J 150 1270J 10 1600
+preplace netloc rst_ui_bus_struct_reset 1 1 3 NJ 370 960 310 1280
+preplace netloc rst_ui_mb_reset 1 1 1 430 240n
+preplace netloc rst_ui_peripheral_aresetn 1 1 3 N 430 990 320 1290
+preplace netloc sys_clk_i_1 1 0 3 NJ 620 NJ 620 NJ
+preplace netloc Conn 1 3 1 N 70
+preplace netloc Conn1 1 3 1 1290 210n
+preplace netloc axi_periph_M00_AXI 1 3 1 1300 380n
+preplace netloc axi_periph_M01_AXI 1 3 1 1280 400n
+preplace netloc axi_periph_M02_AXI 1 3 1 1320 390n
+preplace netloc dlmb_bram_if_cntlr_BRAM_PORT 1 4 1 1620 90n
+preplace netloc ilmb_bram_if_cntlr_BRAM_PORT 1 4 1 N 230
+preplace netloc mdm_1_MBDEBUG_0 1 1 1 390 190n
+preplace netloc microblaze_riscv_0_DLMB 1 2 1 950 50n
+preplace netloc microblaze_riscv_0_ILMB 1 2 1 N 210
+preplace netloc microblaze_riscv_0_M_AXI_DP 1 2 1 950 230n
+preplace netloc mig_7series_0_DDR2 1 4 2 NJ 550 NJ
+levelinfo -pg 1 0 210 690 1130 1460 1740 1880
+pagesize -pg 1 -db -bbox -sgen -140 -10 2040 900
+"
+}
+

@@ -1,0 +1,13 @@
+# ninja log v5
+1	407	0	CMakeFiles/gpio_example	64e13217a0a08a6d
+1	407	0	xgpio_exlist.yaml	64e13217a0a08a6d
+1	407	0	/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/CMakeFiles/gpio_example	64e13217a0a08a6d
+1	407	0	/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/xgpio_exlist.yaml	64e13217a0a08a6d
+2	432	0	CMakeFiles/bram_example	ed908d545b14d53d
+2	432	0	xbram_exlist.yaml	ed908d545b14d53d
+2	432	0	/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/CMakeFiles/bram_example	ed908d545b14d53d
+2	432	0	/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/xbram_exlist.yaml	ed908d545b14d53d
+2	443	0	CMakeFiles/uartlite_example	ec8ae041bf453ee
+2	443	0	xuartlite_exlist.yaml	ec8ae041bf453ee
+2	443	0	/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/CMakeFiles/uartlite_example	ec8ae041bf453ee
+2	443	0	/home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/microblaze_riscv_0/standalone_microblaze_riscv_0/bsp/libsrc/build_configs/exmetadata/xuartlite_exlist.yaml	ec8ae041bf453ee

@@ -1,0 +1,4 @@
+domain_path: /home/zosan/xilinxprj/project_mbv_ddr2/SDK/platform/export/platform/sw/standalone_microblaze_riscv_0
+app_src_dir: /home/zosan/App/xilinx/2025.2/Vitis/data/embeddedsw/lib/sw_apps/empty_application
+template: empty_application
+lang: c
