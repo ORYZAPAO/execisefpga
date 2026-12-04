@@ -27,3 +27,7 @@ MicroBlaze V の代わりに AXI4-Lite BFM(`tb/tb_system.v`)がバスを叩き�
 - 実 IP の RTL は使いません。SmartConnect は暗号化、GPIO/UARTLite は VHDL、MIG/MicroBlaze V は unisim 依存で Icarus では動かないためです。
 - 検証できるのは「BD上のアドレスマップ・設定」と、それに基づくモデルの振る舞いのみです。実IPのタイミング、AXI4フル機能(バースト等)、MIGの初期化、CPU動作は対象外です。
 - RTL モデルの AXI は Lite 単発・1 outstanding です。
+
+## 関連: xsim 環境 (DDR2 実 RTL)
+
+DDR2 (MIG) を実 RTL + Micron DDR2 モデルで検証する Vivado xsim 環境を `sim/xsim/` に用意しています (`make sim` / `make wave` / `make neg`)。本 README の DDR2 行 (`axi_ram_model`) はこの環境で補完されます。

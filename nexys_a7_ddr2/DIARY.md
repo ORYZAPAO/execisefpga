@@ -168,3 +168,66 @@ Icarus Verilog で動かせる簡易 Sim 環境を作成する。目的は「バ
 - `sim/tools/extract_bd.py`, `sim/tools/check_addrmap.py`
 - `sim/rtl/axi_xbar_model.v`, `axi_gpio_model.v`, `axi_uartlite_model.v`, `axi_ram_model.v`, `system_model.v`
 - `sim/tb/tb_system.v`
+
+## 2026-12-04
+
+### Task
+
+DDR2 (MIG) の実 RTL と Micron DDR2 モデルを接続し、Vivado xsim で動作確認できるシミュレーション環境を作成する。既存の Icarus 環境 (`sim/`) は変更しない。
+
+### What was done
+
+#### 計画・事前調査
+
+1. MIG 生成物 (`mbv_ddr2.gen/.../system_mig_7series_0_0/`) に DDR2 モデル (`example_design/sim/ddr2_model.v`) と、サンプル TB (`sim_tb_top.v`, `xsim_files.prj`) が含まれることを確認
+2. シミュレーション版 MIG (`_mig_sim.v`, `SIM_BYPASS_INIT_CAL="FAST"`) を使い、非 sim 版 `_mig.v` は除外する方針に決定
+3. `ddr2_model.v` は `-d x1Gb -d sg25E -d x16` で MT47H64M16HR-25E (128MB x16) と一致
+4. DUT は MIG RTL、バスは 128bit AXI4 BFM で `S_AXI` を直接駆動 (MicroBlaze V / SmartConnect は含めない)
+
+#### 実装 (`sim/xsim/`, 既存ファイルは未変更)
+
+- `tb/tb_ddr2.sv` : MIG + DDR2 モデル + AXI4 BFM + 参照メモリによる自己検査
+  - 単発 R/W (0x0000_0000 と 0x07FF_FFF0)、8 ビートバースト (通常位置と 4KB 境界ちょうど)、バイトストローブ、ランダム 400 トランザクション
+  - 判定は `TB PASS` / `TB FAIL`。BRESP/RLAST 異常、データ不一致、100ms ウォッチドッグで FAIL
+  - `+define+INJECT_ERR` で書込みデータに故意のビット誤りを注入できる
+- `Makefile` : `make sim` / `make wave` / `make neg` / `make clean`
+  - `BUILD` 変数で出力先を切り替え (neg は `build/neg`)
+- `scripts/wave.tcl` : `log_wave -r /` で全信号を保存
+- `README.md` : 使い方、構成、テスト内容、限界
+- `sim/README.md` : xsim 環境への参照を追記
+
+### Issues encountered
+
+1. 特になし。初回実行で TB が PASS した
+2. MIG RTL のコンパイル時に `VRFC 10-8809` / `10-3645` / `10-3091` などの警告が出るが、いずれもベンダー RTL 内部の未接続ポートやビット幅差で、動作には影響しないと判断
+3. XADC の温度モニタが `design.txt` を開けない警告を出す。シミュレーション用の解析データが無いことによるもので、DDR 動作には影響しない
+
+### Result
+
+- `make sim` : `checks=848 errors=0`, `[OK] TB PASS` (実行時間 約 3 分)
+- `make neg` : 故意のビット誤り (beat=2) を検出し `TB FAIL` → 検出を確認
+- `make wave` : `build/tb_ddr2.wdb` (約 87MB) を生成し、再度 `TB PASS` を確認
+- MIG 初期化 (`init_calib_complete`) は約 100us (sim 時間) で完了
+
+### Not verified / Remaining
+
+- 実基板の信号品質、MIG PHY の実時間キャリブレーションは未検証 (`SIM_BYPASS_INIT_CAL="FAST"` のため)
+- DQ/DQS の信号遅延は 0 で、`TPROP_*` 相当は未設定
+- MicroBlaze V から SmartConnect を経由する 32bit AXI-Lite 結線は、xsim 環境では未検証 (Icarus 環境のアドレスマップ検証で確認済み)
+- 波形の目視確認は未実施
+- コミットは未実施
+
+### Next
+
+1. 波形 (`make wave`) を開き、初期化シーケンスと代表的なバーストを目視確認する
+2. MicroBlaze V 側のバス (32bit AXI-Lite → SmartConnect → MIG) を含めた結線検証の要否を判断する
+3. 実機での DDR 読み書き・UART・LED 確認 (2026-11-09 の Next を継続)
+4. `sim/xsim/` と `DIARY.md` のコミット要否を判断する
+
+### Files
+
+- `sim/xsim/Makefile`, `sim/xsim/README.md`
+- `sim/xsim/tb/tb_ddr2.sv`
+- `sim/xsim/scripts/wave.tcl`
+- `sim/README.md` (xsim 環境への参照を追記)
+- `DIARY.md`
